@@ -6,11 +6,13 @@ Voyage of Peril is a graphics adventure game, for the ZX81, written by Norman Br
 
 Gregory's version pushes the bounds of what is possible on the ZX81, requiring 32k of RAM and a modified RAM pack. It also takes nearly 13 minutes to load from tape.
 
-In 1987, the ZX81 was a veteran micro and that, plus the complex hardware requirements make me wonder how many people have actually ever played this game. 
+By 1987, the ZX81 was a veteran micro and that, plus the complex hardware requirements, make me wonder how many people have actually ever played this game. 
 
-Thankfully, today, we have the (https://blog.tynemouthsoftware.co.uk/2026/12/minstrel-3-roms.html)[Tynemouth Software Minstrel 3], a ZX81 compatible with 32kB of RAM and support for various hi-resolution graphics modes, meaning it is possible once again to play this game on a real Z80 processor.
+Thankfully, today, we have the [Tynemouth Software Minstrel 3](https://blog.tynemouthsoftware.co.uk/2026/12/minstrel-3-roms.html), a ZX81 compatible with 32kB of RAM and support for various hi-resolution graphics modes, meaning it is possible once again to play this game on a real Z80 processor.
 
 As I explain below, I have been able to load and play Harder's modified version on the Minstrel 3, though encountered a couple of hurdles on the way.
+
+![Voyage of Peril on Minstrel 3](vop_in-game.jpg)
 
 ## The Game
 
@@ -22,9 +24,9 @@ The game is a turn-based graphic adventure. Each turn, you set your sails based 
 
 You can download a digitised version Voyage of Peril (mod) from the [Spectrum Computing website](https://spectrumcomputing.co.uk/entry/32068/ZX81/Voyage_of_Peril). The game is provided as two ZX81 .P emulator files, which both need to be loaded to play the game.
 
-Part 1 includes the main game code and playing instructions. I was able to convert this to a WAV file using the Castool utility from [MAME](https://docs.mamedev.org/tools/castool.html) and then load that into the Minstrel 3, by connecting my PC audio out to the Ear socket on the Minstrel 3 using a mono jack cable (such as was supplied with the ZX81 or ZX Spectrum) and playing the WAV file from [Audacity](https://www.audacityteam.org/). It may take a little trial and error to get everything set up for reliable loading. See my notes on [loading tape images into the Minstrel 4th](https://github.com/markgbeckett/jupiter_ace/blob/master/utilities/loading_from_tape.md) for some guidance on doing this.
+Part 1 includes the main game code and playing instructions. I was able to convert this to a WAV file using the Castool utility from [MAME](https://docs.mamedev.org/tools/castool.html). I could then load that into the Minstrel 3, by connecting my PC audio out to the Ear socket on the Minstrel 3 using a mono jack cable (such as was supplied with the ZX81 or ZX Spectrum) and playing the WAV file from [Audacity](https://www.audacityteam.org/). It may take a little trial and error to get everything set up for reliable loading. See my notes on [loading tape images into the Minstrel 4th](https://github.com/markgbeckett/jupiter_ace/blob/master/utilities/loading_from_tape.md) for some guidance on doing this.
 
-It takes 6 minutes 20 seconds to load and, once loaded, presents a short explanation of the hardware requirements. You enter `RUN` to start the game, at which point, you will be presented with several screens of instructions, before being asked to load the main game (which is Part 2).
+It takes 6 minutes 20 seconds to load and, once loaded, you will be presented with a short explanation of the hardware requirements. You enter `RUN` to start the game, at which point, you will be presented with several screens of instructions, before being asked to load the main game (which is Part 2).
 
 It is Part 2 of the game that caused me many problems. I had followed the same process as for Part 1, using Castool to create a WAV version of the game, but was unable to load this into the Minstrel 3.
 
@@ -34,6 +36,6 @@ In the end, I succeeded in loading Part 2 of the game with the following steps:
 
 1. Having loaded part 1 of the program into the Minstrel 3, I started the [EightyOne emulator](https://sourceforge.net/projects/eightyone-sinclair-emulator/) on my PC.
 2. I selected [Tools][Tape Manager] to start the tape manager and opened the P file for part 2 of the game (in my case, called `VOYAGE2.P`).
-3. I turned off Turbo Load and Autoplay options, but enable the Tape Sound option.
+3. I turned off Turbo Load and Autoplay options, but enabled the Tape Sound option.
 4. I then selected Load within the game on the Minstrel 3, and started playback from the Tape Manager.
 5. After a little under 7 minutes, loading completed and the game started.
