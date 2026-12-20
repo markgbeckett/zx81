@@ -1,4 +1,6 @@
-= Voyage of Peril =
+# Voyage of Peril
+
+## Introduction
 
 Voyage of Peril is a graphics adventure game, for the ZX81, written by Norman Brooks and published as a type-in game in the August/September 1985 issue of [ZX Computing](https://worldofspectrum.org/archive/magazines/zx-computing/n/0/1985/8/0#48). In 1987, Gregory C. Harder updated the game to support high-resolution graphics, using the WRX graphics mode.
 
@@ -10,13 +12,13 @@ Thankfully, today, we have the (https://blog.tynemouthsoftware.co.uk/2026/12/min
 
 As I explain below, I have been able to load and play Harder's modified version on the Minstrel 3, though encountered a couple of hurdles on the way.
 
-== The Game ==
+## The Game
 
 The game is set, I assume, during the Golden Age of Piracy, in the early eighteenth century. You take the role of captain of a royal-navy sailing ship the HMS Bounty and need to sail the high seas in search of gold to bring home to the Queen, avoiding pirates, ocean storms, shipwreck, and mutiny, along the way. The reference to the Queen suggests this is set during the reign of Queen Anne of Great Britain (1702--1714).
 
 The game is a turn-based graphic adventure. Each turn, you set your sails based on the topical wind and attempt to navigate across the on-screen map to ports, where you can trade, or unexplored bays in search of gold. In your way, you may find reefs, sand banks and ice bergs. Also, if you run out of provisions or accrue too much damage, you risk a mutiny or being shipwrecked.
 
-== Loading the Game ==
+## Loading the Game
 
 You can download a digitised version Voyage of Peril (mod) from the [Spectrum Computing website](https://spectrumcomputing.co.uk/entry/32068/ZX81/Voyage_of_Peril). The game is provided as two ZX81 .P emulator files, which both need to be loaded to play the game.
 
@@ -30,8 +32,8 @@ I was also unable to load the WAV file into the EightyOne emulator, making me th
 
 In the end, I succeeded in loading Part 2 of the game with the following steps:
 
-# Having loaded part 1 of the program into the Minstrel 3, I started the [EightyOne emulator](https://sourceforge.net/projects/eightyone-sinclair-emulator/) on my PC.
-# I selected [Tools][Tape Manager] to start the tape manager and opened the P file for part 2 of the game (in my case, called `VOYAGE2.P`).
-# I turned off Turbo Load and Autoplay options, but enable the Tape Sound option.
-# I then selected Load within the game on the Minstrel 3, and started playback from the Tape Manager.
-# After a little under 7 minutes, loading completed and the game started.
+1. Having loaded part 1 of the program into the Minstrel 3, I started the [EightyOne emulator](https://sourceforge.net/projects/eightyone-sinclair-emulator/) on my PC.
+2. I selected [Tools][Tape Manager] to start the tape manager and opened the P file for part 2 of the game (in my case, called `VOYAGE2.P`).
+3. I turned off Turbo Load and Autoplay options, but enable the Tape Sound option.
+4. I then selected Load within the game on the Minstrel 3, and started playback from the Tape Manager.
+5. After a little under 7 minutes, loading completed and the game started.
