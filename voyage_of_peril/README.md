@@ -22,7 +22,7 @@ The game is a turn-based graphic adventure. Each turn, you set your sails based 
 
 ## Loading the Game
 
-You can download a digitised version Voyage of Peril (mod) from the [Spectrum Computing website](https://spectrumcomputing.co.uk/entry/32068/ZX81/Voyage_of_Peril). The game is provided as two ZX81 .P emulator files, which both need to be loaded to play the game.
+You can download a digitised version of Gregory's modified Voyage of Peril from the [Spectrum Computing website](https://spectrumcomputing.co.uk/entry/32068/ZX81/Voyage_of_Peril). The game is provided as two ZX81 .P emulator files, which both need to be loaded to play the game.
 
 Part 1 includes the main game code and playing instructions. I was able to convert this to a WAV file using the Castool utility from [MAME](https://docs.mamedev.org/tools/castool.html). I could then load that into the Minstrel 3, by connecting my PC audio out to the Ear socket on the Minstrel 3 using a mono jack cable (such as was supplied with the ZX81 or ZX Spectrum) and playing the WAV file from [Audacity](https://www.audacityteam.org/). It may take a little trial and error to get everything set up for reliable loading. See my notes on [loading tape images into the Minstrel 4th](https://github.com/markgbeckett/jupiter_ace/blob/master/utilities/loading_from_tape.md) for some guidance on doing this.
 
@@ -39,3 +39,9 @@ In the end, I succeeded in loading Part 2 of the game with the following steps:
 3. I turned off Turbo Load and Autoplay options, but enabled the Tape Sound option.
 4. I then selected Load within the game on the Minstrel 3, and started playback from the Tape Manager.
 5. After a little under 7 minutes, loading completed and the game started.
+
+If you have a ZXpand, you can halve the loading time by loading Part 1 from the ZXpand SD card. However, for Part 1 to run correctly, you need to use the `x` option to disable the interface when loaded -- for example, enter `LOAD "VOYAGE.P;X"`. This means you will still have to load Part 2 via the Ear socket.
+
+## Other Versions
+
+Gregory Harder has produced several other versions of the game over the years, for which you can find donwloads on the [Sinclair ZX World](https://www.sinclairzxworld.com/viewtopic.php?p=62267) forum. In his post there, Gregory notes there is a bug in the WRX version, though I am yet to encounter it.
