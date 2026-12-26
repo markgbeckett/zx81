@@ -300,7 +300,7 @@ PSTACK_TO_HL:
 	;; RST 20h - Pop from character stack into A
 l0020h:	push hl			;0020
 l0021h:	ld hl,P_STACKC		;0021
-	ld a,(hl)			;0024
+	ld a,(hl)		;0024
 	jp l020bh		;0025
 
 
@@ -6902,12 +6902,18 @@ WRITE_SCR_NUM:
 
 	if MINSTREL4=1
 
-	rst 0x10		; Retrieve screen number
+	rst 0x10		; Retrieve screen number into HL
 
 ST_KNL:	ld (SCREEN_NUM),hl	; and store
-	
-	call CLEARHEADER
-	ld bc,16*32
+
+	;; Set up header (24 bytes)
+	;; 0 		- 
+	;; 1--10        - Filename
+	;; 11--12 	- Length of block
+	;; 13--14	- Start of block
+	call CLEARHEADER	; Clear 24d bytes at start of pad
+				; for holding header
+	ld bc,16*32		; Set BC to length of screen
 	ld (PAD+0x0B),bc
 	ld hl,(P_EDIT_SCREEN)
 	ld (PAD+0x0D),hl
@@ -9656,26 +9662,31 @@ L191B:  INC     B		; (4) Increase counter
 	RET			; (10)
 
 ST_CONT:
-	ex de,hl
-	ld hl, PAD+0x01
-	call WORD2ASCII
+	;;  Set filename to be screen number in header
+	ex de,hl		; Save screen number to DE
+	ld hl, PAD+0x01	
+	call WORD2ASCII		; Write DE as ASCII to header
 
+	;; Write header to tape
 	ld hl,PAD
 	ld de,0x19
-	ld c,d
+	ld c,d			; C=0 => header
+
+
 	call WRITE_TO_TAPE
 
+	;;  Short pause
 	ld bc, 0x000
 P_LOOP:	djnz P_LOOP
 	dec c
 	jr nz,P_LOOP
 		
 	;; Retrieve block dimensions
-	pop de
-	pop hl
+	pop de			; Block length
+	pop hl			; Block start
 
 	;; Write code block
-	ld c,0xFF		; Indicates code block
+	ld c,0xFF		; C=0xFF => Indicates code block
 	call WRITE_TO_TAPE
 
 	ret
