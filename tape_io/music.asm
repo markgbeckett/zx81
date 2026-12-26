@@ -1,6 +1,8 @@
 	;; Cathy's Program - to produce music on your ZX81. Taken from
 	;; Toni Baker "Mastering Machine Code on Your ZX81", Chapter 12,
 	;; page 110
+	;;
+	;; Comment figures in brackets are timings (in T states) 
 
 	;; Select 4K (OLDROM) or 8K ROM
 OLDROM:	equ 0x01
@@ -23,7 +25,13 @@ KTABLE:	equ 0x007E		; (or 0x006C)
 	org 0x4082 		
 	endif
 		
-	
+	;; For example, check timing of C above middle C
+	;;   Mic is high for 2,489 + 12 + 12 + 10 + 10 + 11 = 2,544 T statesd
+	;;   Mic is low for 698 + 23 + 370 + 11 + 2,489 + 11 = 3,602 T states
+	;;   => wave length of 1.9 ms (529 Hz) compared to target of 524 Hz
+	;;
+	;; Middle C high = 988 T states , low = 2,213 T states
+	;; 
 	;; Loop-up table for notes
 NOTES: 	db 0x9B, 0x89, 0x73, 0x69
 	db 0x00, 0x93, 0x7E, 0x00, 0x5E
@@ -35,50 +43,62 @@ NOTES: 	db 0x9B, 0x89, 0x73, 0x69
 	db 0x00, 0x38, 0x3C, 0x46, 0x53
 
 	;; Subroutine to create a precise-length pause
-PAUSE:	ld a,b
-HOLD:	dec a
-	jr nz, HOLD
-	ret
+	;;
+	;; Timing:
+	;;   16*(B-1)+ 25 T states
+	;; 
+	;; On entry:
+	;;   B - length of pause
+	;;
+	;; On exit:
+	;;   A - 0
+PAUSE:	ld a,b			; (4) 
+HOLD:	dec a			; (4)
+	jr nz, HOLD		; (12/7)
 
-START:	call KSCAN		; Wait until a key is pressed
-	ld b,h
-	ld c,l
-	ld d,c
-	inc d
-	jr z, START		; *** BUG : Was NZ ***
+	ret			; (10)
+
+START:	call KSCAN		; (12 + 729) Wait until a key is pressed
+	ld b,h			; (4)
+	ld c,l			; (4)
+	ld d,c			; (4)
+	inc d			; (4)
+	jr z, START		; (12/7) *** BUG : Was NZ ***
 
 	;; Check for Shift-Zero
-	call CHK_ESC
-	ret z
+	call CHK_ESC		; (12 + 47)
+	ret z			; (11/5)
 	
-	call FINDCHR		; Find which key is being pressed
-TEST:	ld de, NOTES-KTABLE
-	add hl, de
-	ld b,(hl)		; Select note
-	xor a
-	cp b			; Check that this note is
-	jr z,START		; not a "pause"
+	call FINDCHR		; (12 + 235 -- 515) Find which key is
+				;   being pressed
+	ld de, NOTES-KTABLE	; (10)
+	add hl, de		; (11)
+	ld b,(hl)		; (7) Select note
+	xor a			; (4)
+	cp b			; (4) Check that this note is
+	jr z,START		; (12/7) Not a "pause"
 
 	;; Play this note
-MARK:	in a, (0xFF)		; *** BUG : Was 0xFF ***
-MARK2:	call PAUSE
-	out (0xFF), a
-	call PAUSE
-	jr START		; Go round loop again
+	in a, (0xFE)		; (11) Mic signal low
+	call PAUSE		; (17 + 16*(B-1)+ 25)
+	out (0xFF), a		; (11) Mic signal high
+	call PAUSE		; (17 + 16*(B-1)+ 25)
+	jr START		; (12) Go round loop again
 
 CHK_ESC:
-	and a
-	ld hl,0xFCEF
-	sbc hl,bc
-	ld a,h
-	or l
-	ret
+	and a			; (4)
+	ld hl,0xFCEF		; (10)
+	sbc hl,bc		; (15)
+	ld a,h			; (4)
+	or l			; (4)
+	ret			; (10)
 	
 	;; Local copies of keyboard handling routines are needed for the
 	;; 4K ROM and are included below. For the 8K ROM, these routines
 	;; exist in an accessible form in the ROM
 	if OLDROM=1
 
+	;; Timing is 729 T states
 KSCAN:	ld hl, 0xFFFF		; Initially, assume no keys pressed
 
 	ld bc, 0xFEFE		; Address bottom-left half-row
